@@ -1,0 +1,42 @@
+# Assets dla prezentacji Rodezja
+
+## Obrazy które można dodać (opcjonalnie):
+1. `flag.png` - Flaga Rodezji (zielono-biało-zielona z herbem)
+2. `ian-smith.jpg` - Ian Smith, premier Rodezji
+3. `selous-scouts.jpg` - Jednostka Selous Scouts
+4. `salisbury.jpg` - Salisbury (dziś Harare) w latach 70.
+5. `map.png` - Mapa Rodezji w Afryce
+
+## Źródła obrazów (public domain/fair use):
+- Wikimedia Commons: "Flag of Rhodesia"
+- National Archives: "Ian Smith portrait"
+- Military archives: "Selous Scouts training"
+- Historical photos: "Salisbury city center 1975"
+- CIA World Factbook: "Map of Rhodesia"
+
+## Jak dodać obrazy:
+1. Pobierz obrazy do folderu `images/`
+2. W HTML dodaj: `<img src="images/nazwa.jpg" alt="opis">`
+3. W CSS dostosuj rozmiary
+
+## Alternatywa: CSS-only design
+Prezentacja używa CSS do tworzenia wizualizacji:
+- Flaga Rodezji: gradienty + ikony Font Awesome
+- Timeline: CSS pseudo-elements
+- Stat cards: box-shadow + transitions
+- Nie wymaga zewnętrznych obrazów
+
+## Fonty:
+- Google Fonts: Playfair Display (tytuły), Roboto (treść)
+- Font Awesome 6: ikony
+
+## Kolorystyka:
+- Główny zielony: #2e7d32 (flaga Rodezji)
+- Złoty: #ffd700 (herb)
+- Czerwony: #c62828 (ostrzeżenia)
+- Ciemny zielony: #1a472a (tło)
+
+## Responsywność:
+- Breakpoints: 768px (tablet), 1024px (desktop)
+- Mobile-first approach
+- Touch-friendly buttons (min 44px)
