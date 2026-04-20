@@ -1,0 +1,1094 @@
+/* Reset i podstawy */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+.container {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Kontener na tła */
+.background-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 10 PIĘKNYCH TŁ - KAŻDE UNIKALNE */
+
+/* 1. COSMIC GRADIENT */
+.bg-cosmic {
+    background: linear-gradient(135deg, #0c0e2b 0%, #1a1f4b 25%, #2d2363 50%, #3d2b7a 75%, #4c3391 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.bg-cosmic::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+        radial-gradient(circle at 60% 70%, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+    background-size: 50px 50px, 80px 80px, 100px 100px;
+    animation: twinkle 8s infinite alternate;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+/* 2. GEOMETRIC PATTERNS */
+.bg-geometric {
+    background-color: #1a1a2e;
+    background-image: 
+        linear-gradient(30deg, #16213e 12%, transparent 12.5%, transparent 87%, #16213e 87.5%, #16213e),
+        linear-gradient(150deg, #16213e 12%, transparent 12.5%, transparent 87%, #16213e 87.5%, #16213e),
+        linear-gradient(30deg, #16213e 12%, transparent 12.5%, transparent 87%, #16213e 87.5%, #16213e),
+        linear-gradient(150deg, #16213e 12%, transparent 12.5%, transparent 87%, #16213e 87.5%, #16213e),
+        linear-gradient(60deg, #0f3460 25%, transparent 25.5%, transparent 75%, #0f3460 75%, #0f3460),
+        linear-gradient(60deg, #0f3460 25%, transparent 25.5%, transparent 75%, #0f3460 75%, #0f3460);
+    background-size: 80px 140px;
+    background-position: 0 0, 0 0, 40px 70px, 40px 70px, 0 0, 40px 70px;
+    animation: slide 20s linear infinite;
+}
+
+@keyframes slide {
+    0% { background-position: 0 0, 0 0, 40px 70px, 40px 70px, 0 0, 40px 70px; }
+    100% { background-position: 80px 140px, 80px 140px, 120px 210px, 120px 210px, 80px 140px, 120px 210px; }
+}
+
+/* 3. LIQUID MORPHING */
+.bg-liquid {
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+}
+
+@keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.bg-liquid::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 20%, rgba(255,255,255,0.08) 0%, transparent 50%);
+    animation: pulse 8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+/* 4. MINIMALIST TEXTURE */
+.bg-minimal {
+    background-color: #f8f9fa;
+    background-image: 
+        radial-gradient(circle at 15% 50%, rgba(200, 200, 200, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 85% 30%, rgba(150, 150, 150, 0.05) 0%, transparent 20%),
+        linear-gradient(to right, transparent 98%, rgba(0,0,0,0.03) 100%),
+        linear-gradient(to bottom, transparent 98%, rgba(0,0,0,0.03) 100%);
+}
+
+/* 5. DARK MODE ELEGANT */
+.bg-dark {
+    background: linear-gradient(135deg, #121212 0%, #1e1e1e 50%, #2d2d2d 100%);
+    position: relative;
+}
+
+.bg-dark::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(100, 100, 255, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 100, 100, 0.05) 0%, transparent 50%);
+}
+
+/* 6. NATURE INSPIRED */
+.bg-nature {
+    background: linear-gradient(to bottom, #1a2980, #26d0ce);
+    position: relative;
+    overflow: hidden;
+}
+
+.bg-nature::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40%;
+    background: linear-gradient(to top, rgba(34, 139, 34, 0.3), transparent);
+    clip-path: polygon(0% 100%, 100% 100%, 100% 30%, 90% 20%, 80% 30%, 70% 20%, 60% 30%, 50% 20%, 40% 30%, 30% 20%, 20% 30%, 10% 20%, 0% 30%);
+}
+
+.bg-nature::after {
+    content: '🌿';
+    position: absolute;
+    font-size: 300px;
+    opacity: 0.1;
+    bottom: 10%;
+    right: 10%;
+    transform: rotate(15deg);
+}
+
+/* 7. ABSTRACT ART */
+.bg-abstract {
+    background: 
+        radial-gradient(circle at 20% 50%, #ff6b6b, transparent 50%),
+        radial-gradient(circle at 80% 20%, #4ecdc4, transparent 50%),
+        radial-gradient(circle at 40% 80%, #45b7d1, transparent 50%),
+        linear-gradient(45deg, #96ceb4, #feca57);
+    background-blend-mode: overlay, screen, multiply;
+    filter: contrast(1.2) brightness(0.9);
+}
+
+/* 8. CYBERPUNK/NEON */
+.bg-cyberpunk {
+    background: #0a0a0a;
+    position: relative;
+}
+
+.bg-cyberpunk::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        linear-gradient(90deg, transparent 49%, #00ff9d 50%, transparent 51%),
+        linear-gradient(0deg, transparent 49%, #00ff9d 50%, transparent 51%);
+    background-size: 50px 50px;
+    opacity: 0.1;
+    animation: gridMove 20s linear infinite;
+}
+
+.bg-cyberpunk::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, rgba(0, 255, 157, 0.2), transparent 70%);
+    animation: neonPulse 4s ease-in-out infinite;
+}
+
+@keyframes gridMove {
+    0% { background-position: 0 0; }
+    100% { background-position: 50px 50px; }
+}
+
+@keyframes neonPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+}
+
+/* 9. VINTAGE/RETRO */
+.bg-vintage {
+    background: #f5e6ca;
+    background-image: 
+        url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23d4a574' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+}
+
+/* 10. FUTURISTIC GRID */
+.bg-futuristic {
+    background: #000428;
+    background: linear-gradient(to bottom, #000428, #004e92);
+    position: relative;
+}
+
+.bg-futuristic::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: scan 20s linear infinite;
+}
+
+@keyframes scan {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(50px); }
+}
+
+/* Zawartość */
+.content {
+    position: relative;
+    z-index: 1;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding-top: 2rem;
+}
+
+.title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    letter-spacing: 1px;
+}
+
+.highlight {
+    background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    font-weight: 300;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Informacje o aktualnym tle */
+.current-bg-info {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.current-bg-info h2 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.bg-description {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+.bg-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+}
+
+.stat i {
+    color: #4ecdc4;
+}
+
+/* Kontrolki */
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.btn {
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 0.8rem 1.8rem;
+    border-radius: 50px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    backdrop-filter: blur(5px);
+}
+
+.btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.progress {
+    flex: 1;
+    max-width: 500px;
+}
+
+.progress-bar {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+}
+
+.progress-bar::after {
+    content: '';
+    display: block;
+    height: 100%;
+    width: 10%; /* Będzie zmieniane przez JS */
+    background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+    border-radius: 3px;
+    transition: width 0.5s ease;
+}
+
+.progress-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+}
+
+.progress-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.progress-dot.active {
+    background: #4ecdc4;
+    transform: scale(1.2);
+    box-shadow: 0 0 10px rgba(78, 205, 196, 0.5);
+}
+
+.progress-dot:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* Features */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.feature {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 1.5rem;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.feature i {
+    font-size: 2.5rem;
+    color: #4ecdc4;
+    margin-bottom: 1rem;
+}
+
+.feature h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+.feature p {
+    opacity: 0.8;
+    font-size: 0.95rem;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    margin-top: auto;
+    padding-top: 2rem;
+    opacity: 0.8;
+    font-size: 0.9rem;
+}
+
+footer p {
+    margin-bottom: 0.5rem;
+}
+
+.copyright {
+    font-size: 0.8rem;
+    opacity: 0.6;
+}
+
+.copyright i {
+    color: #ff6b6b;
+    margin: 0 0.2rem;
+}
+
+/* Floating navigation */
+.floating-nav {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nav-arrow {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 20px rgba(255, 107, 107, 0.4);
+    transition: all 0.3s ease;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.nav-arrow:hover {
+    transform: scale(1.1) rotate(90deg);
+    box-shadow: 0 8px 25px rgba(255, 107, 107, 0.6);
+}
+
+.nav-hint {
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+}
+
+.floating-nav:hover .nav-hint {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Like button */
+.like-btn {
+    position: fixed;
+    bottom: 2rem;
+    left: 2rem;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+.like-btn:hover {
+    background: rgba(255, 107, 107, 0.3);
+    border-color: #ff6b6b;
+    color: #ff6b6b;
+    transform: scale(1.1);
+}
+
+.like-btn.liked {
+    background: rgba(255, 107, 107, 0.3);
+    border-color: #ff6b6b;
+    color: #ff6b6b;
+}
+
+.like-btn.liked i {
+    animation: heartBeat 0.5s;
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.2); }
+    50% { transform: scale(0.9); }
+    75% { transform: scale(1.1); }
+}
+
+/* Responsywność */
+@media (max-width: 768px) {
+    .title {
+        font-size: 2.5rem;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+    
+    .current-bg-info h2 {
+        font-size: 1.8rem;
+    }
+    
+    .controls {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .progress {
+        width: 100%;
+    }
+    
+    .features {
+        grid-template-columns: 1fr;
+    }
+    
+    .floating-nav {
+        bottom: 1rem;
+        right: 1rem;
+    }
+    
+    .like-btn {
+        bottom: 1rem;
+        left: 1rem;
+    }
+    
+    .bg-stats {
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    
+    .stat {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .content {
+        padding: 1rem;
+    }
+    
+    .title {
+        font-size: 2rem;
+    }
+    
+    .current-bg-info {
+        padding: 1.5rem;
+    }
+    
+    .nav-arrow {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+}
+
+/* Dark text for light backgrounds */
+.bg-minimal .content,
+.bg-vintage .content {
+    color: #333;
+}
+
+.bg-minimal .title,
+.bg-vintage .title {
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+}
+
+.bg-minimal .current-bg-info,
+.bg-vintage .current-bg-info {
+    background: rgba(255, 255, 255, 0.8);
+    color: #333;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.bg-minimal .stat,
+.bg-vintage .stat {
+    background: rgba(0, 0, 0, 0.1);
+    color: #333;
+}
+
+.bg-minimal .btn,
+.bg-vintage .btn {
+    background: rgba(0, 0, 0, 0.1);
+    border: 2px solid rgba(0, 0, 0, 0.2);
+    color: #333;
+}
+
+.bg-minimal .btn:hover,
+.bg-vintage .btn:hover {
+    background: rgba(0, 0, 0, 0.2);
+    border-color: rgba(0, 0, 0, 0.3);
+}
+
+.bg-minimal .feature,
+.bg-vintage .feature {
+    background: rgba(255, 255, 255, 0.8);
+    color: #333;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.bg-minimal .like-btn,
+.bg-vintage .like-btn {
+    background: rgba(0, 0, 0, 0.1);
+    border-color: rgba(0, 0, 0, 0.2);
+    color: #333;
+}
+
+.bg-minimal .nav-arrow,
+.bg-vintage .nav-arrow {
+    background: linear-gradient(135deg, #333, #666);
+}
+
+.bg-minimal .nav-hint,
+.bg-vintage .nav-hint {
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+}    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+}
+
+/* Nowe tła 11-20 */
+
+/* 11. Particle System */
+.bg-particle {
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    overflow: hidden;
+}
+
+.bg-particle::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+        radial-gradient(circle at 60% 70%, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        radial-gradient(circle at 40% 80%, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 200px 200px, 300px 300px, 400px 400px;
+    animation: floatParticles 30s linear infinite;
+}
+
+@keyframes floatParticles {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(10px, 10px); }
+    50% { transform: translate(0, 20px); }
+    75% { transform: translate(-10px, 10px); }
+    100% { transform: translate(0, 0); }
+}
+
+/* 12. Geometric 3D */
+.bg-geometric3d {
+    background: linear-gradient(45deg, #1a1a2e, #16213e, #0f3460);
+    perspective: 1000px;
+}
+
+.bg-geometric3d::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(45deg, rgba(255, 107, 107, 0.3), rgba(78, 205, 196, 0.3));
+    transform: translate(-50%, -50%) rotateX(45deg) rotateY(45deg);
+    animation: rotate3d 20s linear infinite;
+    border-radius: 20px;
+    box-shadow: 
+        0 0 60px rgba(255, 107, 107, 0.5),
+        0 0 120px rgba(78, 205, 196, 0.3);
+}
+
+@keyframes rotate3d {
+    0% { transform: translate(-50%, -50%) rotateX(0deg) rotateY(0deg); }
+    100% { transform: translate(-50%, -50%) rotateX(360deg) rotateY(360deg); }
+}
+
+/* 13. Liquid Metal */
+.bg-liquidmetal {
+    background: linear-gradient(135deg, #2b2b2b, #3a3a3a, #4a4a4a);
+}
+
+.bg-liquidmetal::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.1) 50%,
+        transparent
+    );
+    animation: liquidFlow 8s linear infinite;
+}
+
+.bg-liquidmetal::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 215, 0, 0.2), transparent 70%);
+    animation: metalShine 4s ease-in-out infinite alternate;
+}
+
+@keyframes liquidFlow {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+@keyframes metalShine {
+    0% { opacity: 0.3; }
+    100% { opacity: 0.7; }
+}
+
+/* 14. Cyber Grid */
+.bg-cybergrid {
+    background: #000;
+}
+
+.bg-cybergrid::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: gridPulse 3s ease-in-out infinite alternate;
+}
+
+.bg-cybergrid::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, rgba(0, 255, 255, 0.05), transparent 70%);
+    animation: cyberGlow 5s ease-in-out infinite;
+}
+
+@keyframes gridPulse {
+    0% { opacity: 0.3; }
+    100% { opacity: 0.7; }
+}
+
+@keyframes cyberGlow {
+    0%, 100% { transform: scale(1); opacity: 0.3; }
+    50% { transform: scale(1.1); opacity: 0.5; }
+}
+
+/* 15. Water Ripple */
+.bg-waterripple {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+}
+
+.bg-waterripple::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    animation: ripple 8s ease-out infinite;
+}
+
+.bg-waterripple::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 30% 70%, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+    animation: ripple 10s ease-out infinite 2s;
+}
+
+@keyframes ripple {
+    0% { transform: scale(0); opacity: 0.5; }
+    100% { transform: scale(2); opacity: 0; }
+}
+
+/* 16. Fractal Universe */
+.bg-fractal {
+    background: #000;
+}
+
+.bg-fractal::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 400px;
+    height: 400px;
+    background: conic-gradient(from 0deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: fractalSpin 30s linear infinite;
+    filter: blur(20px) brightness(1.5);
+    opacity: 0.3;
+}
+
+@keyframes fractalSpin {
+    0% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+    50% { transform: translate(-50%, -50%) rotate(180deg) scale(1.2); }
+    100% { transform: translate(-50%, -50%) rotate(360deg) scale(1); }
+}
+
+/* 17. Neon Glitch */
+.bg-neonglitch {
+    background: #0a0a0a;
+}
+
+.bg-neonglitch::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(255, 0, 255, 0.1) 25%,
+        rgba(0, 255, 255, 0.1) 50%,
+        rgba(255, 255, 0, 0.1) 75%,
+        transparent 100%);
+    animation: glitchMove 0.5s steps(2, end) infinite;
+    opacity: 0.5;
+}
+
+.bg-neonglitch::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(transparent 65%, rgba(255, 0, 255, 0.05) 65%),
+        linear-gradient(90deg, transparent 65%, rgba(0, 255, 255, 0.05) 65%);
+    background-size: 20px 20px;
+    animation: glitchShift 2s steps(2, end) infinite;
+}
+
+@keyframes glitchMove {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(10px); }
+}
+
+@keyframes glitchShift {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(5px, 5px); }
+}
+
+/* 18. Holographic */
+.bg-holographic {
+    background: linear-gradient(135deg, #001f3f, #003366);
+}
+
+.bg-holographic::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(0, 255, 255, 0.1) 2px,
+            rgba(0, 255, 255, 0.1) 4px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 2px,
+            rgba(255, 0, 255, 0.1) 2px,
+            rgba(255, 0, 255, 0.1) 4px
+        );
+    animation: hologramScan 10s linear infinite;
+    opacity: 0.5;
+}
+
+@keyframes hologramScan {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(20px); }
+}
+
+/* 19. Data Stream */
+.bg-datastream {
+    background: #000;
+}
+
+.bg-datastream::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(90deg, transparent 49%, rgba(0, 255, 0, 0.3) 50%, transparent 51%);
+    background-size: 50px 100%;
+    animation: dataStream 2s linear infinite;
+}
+
+.bg-datastream::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(90deg, transparent 49%, rgba(0, 255, 255, 0.2) 50%, transparent 51%);
+    background-size: 30px 100%;
+    animation: dataStream 3s linear infinite 0.5s;
+}
+
+@keyframes dataStream {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(50px); }
+}
+
+/* 20. Cosmic Dust */
+.bg-cosmicdust {
+    background: linear-gradient(135deg, #000428, #004e92);
+}
+
+.bg-cosmicdust::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.8) 1px, transparent 1px),
+        radial-gradient(circle at 60% 70%, rgba(255, 255, 255, 0.6) 1px, transparent 1px),
+        radial-gradient(circle at 40% 80%, rgba(255, 255, 255, 0.4) 1px, transparent 1px);
+    background-size: 300px 300px, 400px 400px, 500px 500px;
+    animation: cosmicDrift 40s linear infinite;
+}
+
+.bg-cosmicdust::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 70% 20%, rgba(255, 215, 0, 0.2), transparent 50%);
+    animation: cometTrail 15s linear infinite;
+}
+
+@keyframes cosmicDrift {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(100px, 50px); }
+}
+
+@keyframes cometTrail {
+    0% { transform: translate(0, 0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translate(500px, 200px); opacity: 0; }
+}
